@@ -1,0 +1,36 @@
+## Requirements ##
+
+Install the self-descriptive [linux-ios-toolchain](https://github.com/waneck/linux-ios-toolchain), and download and extract the iOS SDK (I used https://ios-toolchain-based-on-clang-for-linux.googlecode.com/files/iPhoneOS5.0.sdk.tar.xz ). For the rest of the tutorial, `SDK_PATH` will refer to where you extracted the iOS SDK to.
+
+Clone https://github.com/kennytm/iphone-private-frameworks (switch to the `master` branch), and copy the contents of the IOKit directory to `SDK_PATH/usr/include/IOKit/`.
+
+## CMake Toolchain ##
+
+In order to build openlux, we must have a CMake toolchain file. Here's mine:
+
+    set(CMAKE_SYSTEM_NAME Darwin)
+    set(CMAKE_SYSTEM_VERSION 1)
+    
+    set(CMAKE_C_COMPILER ios-clang)
+    set(CMAKE_CXX_COMPILER ios-clang++)
+    
+    set(_CMAKE_TOOLCHAIN_PREFIX "arm-apple-darwin-")
+    set(_CMAKE_TOOLCHAIN_SUFFIX "")
+    set(_CMAKE_TOOLCHAIN_LOCATION /usr/bin/)
+    
+    set(SDK_ROOT !!!SDK_PATH!!!)
+    set(CMAKE_FIND_ROOT_PATH "${SDK_ROOT}")
+    
+    set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+Replace `!!!SDK_PATH!!!` with the path to the SDK you downloaded. You might also want to change `_CMAKE_TOOLCHAIN_LOCATION` if you installed the toolchain to a prefix other than `/usr`.
+
+## Compiling ##
+
+Once that's done, simply create a build directory (`mkdir build && cd build`), invoke CMake with the toolchain (`cmake -DCMAKE_TOOLCHAIN_FILE=path/to/toolchain ..`), compile (`make`), and the executable should be in `src/openlux` :)
+
+## Running ##
+
+Copy the executable to your iDevice (I used FTP for this), and invoke openlux as usual. I'm not sure why, but it seems that you have to reboot the device if you modify the file, or else it will die printing `Killed: 9`.
