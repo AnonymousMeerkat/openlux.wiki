@@ -33,4 +33,8 @@ Once that's done, simply create a build directory (`mkdir build && cd build`), i
 
 ## Running ##
 
-Copy the executable to your iDevice (I used FTP for this), and invoke openlux as usual. I'm not sure why, but it seems that you have to reboot the device if you modify the file, or else it will die printing `Killed: 9`.
+Copy the executable to your iDevice (I used FTP for this), and invoke openlux via SSH (unless you are sure that it works, run it over SSH, read below). I'm not sure why, but it seems that you have to reboot the device if you modify the file, or else it will die printing `Killed: 9`.
+
+### My display is garbled/black!! What should I do? ###
+
+First, try running `openlux -R` to reset the display. If it doesn't work, reboot the device (`reboot` via SSH, or simply hold the power button).
