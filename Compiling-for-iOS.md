@@ -4,7 +4,7 @@
  2. Download and extract the iOS SDK (I used https://ios-toolchain-based-on-clang-for-linux.googlecode.com/files/iPhoneOS5.0.sdk.tar.xz ). For the rest of the tutorial, `SDK_PATH` will refer to where you extracted the iOS SDK to
  3. Run `ios-clang` and paste the path where you extracted the iOS SDK to when it asks
  4. Clone or download the `master` branch of https://github.com/kennytm/iphone-private-frameworks/tree/master, and copy the contents of the IOKit directory to `SDK_PATH/usr/include/IOKit/`
- 5. To fix a compiling error, edit `SDK_PATH/usr/include/IOKit/IOTypes.h', and comment out `#include <libkern/OSTypes.h>`
+ 5. To fix a compiling error, edit `SDK_PATH/usr/include/IOKit/IOTypes.h`, and comment out `#include <libkern/OSTypes.h>`
 
 ## CMake Toolchain ##
 
