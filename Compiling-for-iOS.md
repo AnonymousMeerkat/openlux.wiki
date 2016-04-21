@@ -35,8 +35,13 @@ Once that's done, simply create a build directory (`mkdir build && cd build`), i
 
 ## Running ##
 
-Copy the executable to your iDevice (I used FTP for this), and invoke openlux via SSH (unless you are sure that it works, run it over SSH, read below). If you modify the binary, remove the original binary before replacing it, if not, you'll run into a `Killed: 9` error.
+Copy the executable to your iDevice (I used FTP for this), and invoke openlux via SSH (unless you are sure that it works, run it over SSH; if the display is garbled, you don't want to use the terminal). If you modify the binary, remove the original binary before replacing it, if not, you'll run into a `Killed: 9` error.
 
-### My display is garbled/black!! What should I do? ###
+### My display is garbled/black, what should I do? ###
 
-First, try running `openlux -R` to reset the display. If it doesn't work, reboot the device (`reboot` via SSH, or simply hold the power button).
+Try these:
+
+ * `openlux -R`
+ * Make sure you have UIKit Tools installed, and run `iomfsetgamma 1. 1. 1.` (you'll have had to run it before running `openlux` in the first place though)
+ * If you have f.lux, enable f.lux
+ * Reboot the device (`reboot` via SSH or hold the power button)
